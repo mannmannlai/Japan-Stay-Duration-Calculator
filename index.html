@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本停留天數計算機 | Japan Stay Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Language Toggle -->
+        <header>
+            <h1 id="pageTitle">日本停留天數計算機</h1>
+            <div class="language-toggle">
+                <button id="langBtn" class="lang-btn" onclick="toggleLanguage()">
+                    <span id="langText">English</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Info Section -->
+        <div class="info-box">
+            <h2 id="infoTitle">規定說明</h2>
+            <ul id="infoList">
+                <li id="info1">台灣護照持有者可免簽證入境日本</li>
+                <li id="info2">每次停留最多 90 天</li>
+                <li id="info3">任何 365 天內累計停留不可超過 180 天</li>
+            </ul>
+        </div>
+
+        <!-- Reference Date Section -->
+        <div class="section">
+            <h2 id="refDateTitle">下次預計入境日期</h2>
+            <p id="refDateDesc" class="description">輸入您下次預計入境日本的日期（系統會往前推算 365 天計算可停留天數）</p>
+            <div class="input-group">
+                <label for="referenceDate" id="refDateLabel">預計入境日期：</label>
+                <input type="date" id="referenceDate" onchange="calculateTotal()">
+            </div>
+        </div>
+
+        <!-- Add Trip Section -->
+        <div class="section">
+            <h2 id="addTripTitle">新增日本行程</h2>
+            <div class="trip-form">
+                <div class="input-group">
+                    <label for="entryDate" id="entryLabel">入境日期：</label>
+                    <input type="date" id="entryDate">
+                </div>
+                <div class="input-group">
+                    <label for="exitDate" id="exitLabel">出境日期：</label>
+                    <input type="date" id="exitDate">
+                </div>
+                
+                <!-- Temporary Exits Section -->
+                <div class="temp-exits-section">
+                    <h3 id="tempExitsTitle">期間離境至其他國家（可選）</h3>
+                    <p id="tempExitsDesc" class="description">如果在日本期間曾短暫離境至其他國家，請新增這些日期</p>
+                    <div id="tempExitsList"></div>
+                    <button type="button" class="btn-secondary" id="addTempExitBtn" onclick="addTempExitInput()">
+                        + <span id="addTempExitText">新增離境期間</span>
+                    </button>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-primary" id="addTripBtn" onclick="addTrip()">
+                        <span id="addTripBtnText">新增行程</span>
+                    </button>
+                    <button type="button" class="btn-secondary" id="clearFormBtn" onclick="clearForm()">
+                        <span id="clearFormText">清除</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trips List Section -->
+        <div class="section">
+            <h2 id="tripsListTitle">已記錄的行程</h2>
+            <div id="tripsList" class="trips-list">
+                <p id="noTripsMsg" class="no-data">尚未新增任何行程</p>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="section results-section">
+            <h2 id="resultsTitle">計算結果</h2>
+            <div id="resultsContent">
+                <p id="noResultsMsg" class="no-data">請新增行程並選擇基準日期以查看結果</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p id="footerText">此計算機僅供參考，實際停留規定請以日本入國管理局為準</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
